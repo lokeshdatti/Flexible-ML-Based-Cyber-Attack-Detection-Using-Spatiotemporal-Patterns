@@ -7,3 +7,4 @@ joblib
 scapy
 Werkzeug
 gunicorn
+huggingface_hub
