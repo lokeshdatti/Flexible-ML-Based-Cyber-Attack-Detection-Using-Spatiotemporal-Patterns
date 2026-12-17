@@ -34,21 +34,39 @@ except FileNotFoundError:
 except Exception as e:
     print(f"⚠️  Warning: Could not load attack_mapping.json: {e}")
 
-# Load models globally
+
+# Load models from Hugging Face
 print("Loading models...")
+
 try:
-    rf_model = joblib.load('rf_feature_extractor.pkl')
-    scaler = joblib.load('scaler.pkl')
-    label_encoder = joblib.load('label_encoder.pkl')
-    lstm_model = load_model('rf_lstm_hybrid_model.h5')
-    print("✓ All models loaded successfully")
-    print(f"  Label encoder classes: {label_encoder.classes_}")
+    repo_id = "Lokeshdatti514/cyber-attack-detection"
+
+    rf_model = joblib.load(
+        hf_hub_download(repo_id=repo_id, filename="rf_feature_extractor.pkl")
+    )
+
+    scaler = joblib.load(
+        hf_hub_download(repo_id=repo_id, filename="scaler.pkl")
+    )
+
+    label_encoder = joblib.load(
+        hf_hub_download(repo_id=repo_id, filename="label_encoder.pkl")
+    )
+
+    lstm_model = load_model(
+        hf_hub_download(repo_id=repo_id, filename="rf_lstm_hybrid_model.h5")
+    )
+
+    print("All models loaded successfully")
+    print(f"Label encoder classes: {label_encoder.classes_}")
+
 except Exception as e:
     print(f"Error loading models: {e}")
     rf_model = None
     scaler = None
     label_encoder = None
     lstm_model = None
+
 
 # Attack type color mapping - updated for numeric label mapping
 ATTACK_COLORS = {
